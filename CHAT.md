@@ -1,25 +1,12 @@
-# Check a message in chat
+# Chat integrations
 
-Forward a text to the bot in a private conversation. Cipher replies to that message with a verdict, a risk score, up to three reasons and a next step. People who start in their phone's SMS app can use the app's Share action if it supports sharing text to the selected chat. Cipher has no access to the phone's inbox.
+All three adapters use the [local scoring API](README.md#run-locally). They accept forwarded text and links and reply with warning signs and advice. Replies prioritize the five riskiest links and keep their original numbering. Telegram also compares clickable addresses with their hidden destinations.
 
-You can also send just a link. Cipher replies with an address verdict and advice. Messages with several links include individual results numbered by their position in the message. The reply shows up to five, prioritizing the riskiest. Telegram also checks whether a clickable address points to a different host.
+To flag known phishing pages, set `CIPHER_PHISHING_URLS` in the API environment to a local UTF-8 file with one URL per line. Blank lines and lines starting with `#` are ignored. Restart the API to reload the list.
 
-Cipher inspects the address without opening the site or expanding redirects. A shortened link can return **Destination unknown**. **No obvious warning signs** means the address passed the available checks. A harmful page can still use an ordinary-looking address. See [link checks and the optional local phishing list](README.md#check-a-link).
+## Telegram
 
-## Start with Telegram
-
-From the repository root, keep the existing scoring API running. If it is stopped, run the following in one terminal.
-
-```bash
-uv run uvicorn cipher.api:app --host 127.0.0.1 --port 8000
-```
-
-1. Open [BotFather](https://t.me/BotFather) in Telegram. Send `/newbot`, then choose a name and a unique username. Use a dedicated bot. See [Telegram's setup guide](https://core.telegram.org/bots/tutorial#obtain-your-bot-token).
-2. In another terminal run `uv run python -m cipher.chat.telegram`. Paste the token at the hidden prompt. The worker prints your bot link after Telegram accepts the token.
-3. Open that link and tap **Start**. Forward a test message such as “Hi Mum, this is my new number. Can you transfer money to my friend?” Expect a warning about the new number and payment request.
-4. Use `/help` or `/privacy` in chat. Press Ctrl+C in the terminal to stop the worker.
-
-The worker uses [long polling](https://core.telegram.org/bots/api#getupdates). Keep one worker running per bot with no other poller or registered webhook. No public server is needed. For unattended use, set `CIPHER_TELEGRAM_TOKEN` in the process environment or a private root `.env` file and run `uv run --env-file .env python -m cipher.chat.telegram`.
+Run `uv run python -m cipher.chat.telegram` and enter the token at the hidden prompt, or run `uv run --env-file .env python -m cipher.chat.telegram` with `CIPHER_TELEGRAM_TOKEN` configured. Use one polling worker per bot and disable any webhook for that bot. No public endpoint is required.
 
 ## Connect WhatsApp
 
@@ -48,10 +35,10 @@ The callback verifies the subscription challenge and each signed request. It ski
 
 ## Forward by SMS
 
-There is no SMS "account" to add like a Telegram bot — SMS forwarding goes to a real phone number. Cipher ships a Twilio inbound-SMS adapter: buy a number from [Twilio](https://www.twilio.com/docs/sms), point its messaging webhook at Cipher, and users forward a suspicious text to that number (long-press the message in their SMS app → Forward → enter Cipher's number). Cipher texts back the same verdict, reasons and next step, shortened to fit SMS segments. The forwarder's number is never treated as the original sender.
+Forward messages to a Twilio phone number that supports inbound and outbound SMS. Cipher replies to the forwarding number and leaves the original sender unknown. Number and messaging fees may apply.
 
 1. In a private root `.env` set `CIPHER_TWILIO_AUTH_TOKEN` (Twilio Auth Token from Console), `CIPHER_TWILIO_PHONE_NUMBER` (the number you bought, E.164), and `CIPHER_SMS_WEBHOOK_URL` (public HTTPS base URL that proxies to this service, no trailing path needed).
-2. Keep the scoring API running and start the SMS webhook service:
+2. Keep the scoring API running and start the SMS webhook service.
 
     ```bash
     uv run --env-file .env uvicorn cipher.chat.sms:app --host 127.0.0.1 --port 8091 --no-access-log
@@ -60,11 +47,9 @@ There is no SMS "account" to add like a Telegram bot — SMS forwarding goes to 
 3. Route only `/webhooks/sms/twilio` through a public HTTPS reverse proxy to port 8091. In Twilio Console, set the number's "A message comes in" webhook to `https://<your-host>/webhooks/sms/twilio` (HTTP POST). Requests are validated with Twilio's `X-Twilio-Signature`; unauthenticated requests get 403.
 4. Forward a test text to the number and check the reply. Send `HELP` for usage.
 
-Costs/limits: a Twilio number plus per-message fees (inbound + outbound reply segment). SMS availability/rules vary by country — in India, commercial SMS is regulated (DLT); a US/international Twilio number is the simplest way to receive forwards. Replies are truncated to 1,400 characters. `STOP`/`START` opt-outs are handled by Twilio itself.
-
 ## Show people where to forward
 
-Set either or both of these **public identifiers** in `dashboard/.env.local` for Vite, or in the root `.env` for Docker Compose. Restart Vite or rebuild the dashboard. Only set them for accounts you control and have tested.
+Set public identifiers in `dashboard/.env.local` for Vite. Docker Compose also accepts the Telegram and WhatsApp identifiers in the root `.env`. Restart Vite or rebuild the dashboard. Only set them for accounts you control and have tested.
 
 - `VITE_CIPHER_TELEGRAM_BOT` is the bot username.
 - `VITE_CIPHER_WHATSAPP_NUMBER` is the public phone number in international digits, including country code.

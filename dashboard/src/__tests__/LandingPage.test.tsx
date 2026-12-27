@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { API_BASE_URL } from '../config';
@@ -44,7 +44,8 @@ describe('Cipher landing page', () => {
     const field = screen.getByLabelText('Link to check');
     fireEvent.change(field, { target: { value: '  paypal.billing.example  ' } });
     expect(mock).not.toHaveBeenCalled();
-    click('Check link');
+    const decoder = within(screen.getByRole('region', { name: 'Link checker' }));
+    fireEvent.click(decoder.getByRole('button', { name: 'Check link' }));
     expect(await screen.findByText('Likely scam')).toBeInTheDocument();
     expect(mock.mock.calls[0][0]).toBe(`${API_BASE_URL}/score/link`);
     expect(JSON.parse(mock.mock.calls[0][1].body)).toEqual({ url: 'paypal.billing.example' });
@@ -59,7 +60,8 @@ describe('Cipher landing page', () => {
     render(<App />);
     click('Check a link');
     fireEvent.change(screen.getByLabelText('Link to check'), { target: { value: 'not a link' } });
-    click('Check link');
+    const decoder = within(screen.getByRole('region', { name: 'Link checker' }));
+    fireEvent.click(decoder.getByRole('button', { name: 'Check link' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Enter one web address');
     expect(screen.queryByText('Recorded sample')).not.toBeInTheDocument();
   });

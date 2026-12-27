@@ -2,10 +2,10 @@
 
 Both real sources are binary (`ham`/`spam`). `ham` is mapped to `legit`.
 
-A binary `spam` message is mapped to `scam` only when all three conditions are true:
+Cipher derives a `scam` label when a spam message contains all three of the following.
 
-1. It contains a URL (`http`, `https`, `www`, `bit.ly`, or `tinyurl.com`).
-2. It contains an urgency term: `urgent`, `immediately`, `hurry`, `expire`, `blocked`, `suspend`, or `verify`.
-3. It contains a financial or credential term, including `bank`, `account`, `kyc`, `upi`, `wallet`, `loan`, `payment`, `otp`, `pin`, or `cvv`.
+1. A URL, including common short links.
+2. Urgent language such as "immediately" or "blocked".
+3. A financial or credential term such as "bank", "wallet" or "OTP".
 
-All other binary `spam` messages map to `spam`. This is the manual, reproducible heuristic required for binary datasets by the PRD. It intentionally does not claim that the original sources supplied three-way ground truth.
+Other spam messages keep their original label. See the [labeling code](../src/cipher/data.py) for the full lists. The source datasets do not independently confirm these scam labels.

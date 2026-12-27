@@ -1,11 +1,37 @@
-# Data sources and augmentation
+# Training Cipher
 
-`raw/uci/SMSSpamCollection` is the UCI SMS Spam Collection (Almeida and Hidalgo, 2011), downloaded from <https://archive.ics.uci.edu/dataset/228/sms+spam+collection>. It contains 5,574 English ham/spam SMS records.
+Run the commands from the repository root with Python 3.11 and uv. The SMS feature job and Spark tests also need Java 17. Training writes local files under `models/` and updates metrics in `results/`.
 
-`raw/kaggle/spam_ham_india.csv` is Kaggle dataset `junioralive/india-spam-sms-classification`, **India Spam SMS Classification**, downloaded on 2026-09-18 from <https://www.kaggle.com/datasets/junioralive/india-spam-sms-classification>. It contains 2,267 Indian telecom SMS records with `Msg` and binary `Label` columns.
+## SMS
 
-`processed/combined_labeled.csv` is generated locally and is not a replacement for either source. It has `message_id`, `raw_text`, `label`, `source`, and pre-assigned `split` columns. Original rows are written first with `source=real`; generated rows have `source=synthetic`.
+Download and extract both datasets to the paths below.
 
-Run `uv run python scripts/build_dataset.py` to create the 500,000-row dataset. Its exact class counts are 350,000 `legit`, 100,000 `spam`, and 50,000 `scam`. Before augmentation, real rows are deterministically stratified 70/15/15 into `train`/`val`/`test`. Only real `train` rows are template inputs; all generated rows are `source=synthetic, split=train`. The generator varies URLs, financial amounts, bank names, sender IDs, reference/offer codes, plus sampled character obfuscation and emoji. It never edits a real row or mines its validation/test text.
+| Source | Local file |
+| --- | --- |
+| [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) | `data/raw/uci/SMSSpamCollection` |
+| [India Spam SMS Classification](https://www.kaggle.com/datasets/junioralive/india-spam-sms-classification) | `data/raw/kaggle/spam_ham_india.csv` |
 
-The processed CSV is deliberately a Milestone 1 artifact. The Spark job in Milestone 2 must preserve the pre-assigned `source` and `split` values and emit the partitioned Parquet feature store required by the PRD; it must not shuffle or re-split rows.
+```sh
+uv sync --frozen
+uv run python scripts/build_dataset.py
+uv run python scripts/run_feature_job.py
+uv run python scripts/train_lightgbm.py
+uv run python scripts/train_fasttext.py
+uv run python scripts/train_ensemble.py
+```
+
+Both sources label messages as ham or spam. Cipher [derives scam labels](labeling_notes.md) and splits real messages before generating additional training examples. The dataset builder writes `data/processed/combined_labeled.parquet`. Spark preserves the splits in `data/features/`. FastText regenerates its text files in `data/fasttext/` on each training run.
+
+The API loads LightGBM and FastText predictions into a logistic regression model. Sender, message and link checks also contribute to the final decision. Run `uv run python scripts/evaluate_benchmark.py` to refresh the [curated SMS benchmark](benchmark/real_world_benchmark.json).
+
+## Email and URL classifiers
+
+After training the SMS models, prepare these inputs for `uv run python scripts/train_email_url.py`.
+
+- Extract the [Apache SpamAssassin public corpus](https://spamassassin.apache.org/old/publiccorpus/) into separate folders under `data/external/spamassassin/`. Use the `easy_ham`, `hard_ham`, `spam` and `spam_2` folders. The loader assigns labels using folder names.
+- Extract the [PhiUSIIL dataset](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset) CSV into `data/external/phi/`.
+- The script downloads the [Tranco list](https://tranco-list.eu/) if `data/external/tranco.zip` is missing. Reuse the same archive to keep the domain sample consistent.
+
+Email scoring uses TF-IDF and logistic regression. URL scoring uses LightGBM on address features. The script holds out 20% of rows for evaluation. Variants of the same domain can occur in both splits, so the URL results do not measure performance on entirely new domains.
+
+Restart the API after replacing models. Without these two classifiers, email scoring returns HTTP 503 and URL checks still report rule-based findings.

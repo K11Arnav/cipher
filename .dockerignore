@@ -1,4 +1,5 @@
 .venv
+venv
 .git
 .gitignore
 .pytest_cache
@@ -11,4 +12,6 @@ dashboard/dist
 data/raw
 
 .env*
-data/chat-receipts.db*
+data/*.db*
+data/fasttext
+data/external
