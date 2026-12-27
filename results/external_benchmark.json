@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-12-27T17:42:04.869340+00:00",
+  "seed": 42,
+  "cap_per_class": 1000,
+  "note": "External datasets Cipher was not trained on. SMS/email spam map to Cipher's spam class; no scam class exists in those corpora, so scam recall is only measurable on the URL dataset (phishing -> scam).",
+  "datasets": [
+    {
+      "name": "UCI SMS Spam Collection",
+      "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection (CC BY 4.0)",
+      "mode": "message",
+      "total_cases": 1642,
+      "class_counts": {
+        "legit": 1000,
+        "spam": 642
+      },
+      "deduplicated_total": 5160,
+      "hybrid": {
+        "accuracy": 0.951278928136419,
+        "macro_f1": 0.9617312306461867,
+        "per_class": {
+          "legit": {
+            "precision": 0.9822660098522168,
+            "recall": 0.997,
+            "f1": 0.9895781637717121,
+            "support": 1000
+          },
+          "spam": {
+            "precision": 0.9947183098591549,
+            "recall": 0.8800623052959502,
+            "f1": 0.9338842975206612,
+            "support": 642
+          }
+        },
+        "confusion": {
+          "labels": [
+            "legit",
+            "spam"
+          ],
+          "matrix": [
+            [
+              997,
+              3
+            ],
+            [
+              18,
+              565
+            ]
+          ]
+        },
+        "latency_ms": {
+          "avg": 0.8209378806333739,
+          "p50": 0.77,
+          "p95": 1.15
+        }
+      },
+      "raw_ml": {
+        "accuracy": 0.9878197320341048,
+        "macro_f1": 0.9873911405501892,
+        "per_class": {
+          "legit": {
+            "precision": 0.9823008849557522,
+            "recall": 0.999,
+            "f1": 0.9905800694100149,
+            "support": 1000
+          },
+          "spam": {
+            "precision": 0.9983974358974359,
+            "recall": 0.9704049844236761,
+            "f1": 0.9842022116903634,
+            "support": 642
+          }
+        },
+        "confusion": {
+          "labels": [
+            "legit",
+            "spam"
+          ],
+          "matrix": [
+            [
+              999,
+              1
+            ],
+            [
+              18,
+              623
+            ]
+          ]
+        },
+        "latency_ms": {
+          "avg": 0.4058952496954933,
+          "p50": 0.4,
+          "p95": 0.47
+        }
+      },
+      "hybrid_binary_accuracy": 0.98721071863581,
+      "raw_ml_binary_accuracy": 0.9884287454323996,
+      "legit_false_positive_rate": 0.003,
+      "verdict_distribution": {
+        "ALLOW": 1013,
+        "FLAG_REVIEW": 89,
+        "BLOCK": 540
+      }
+    },
+    {
+      "name": "SpamAssassin email corpus",
+      "source": "Apache SpamAssassin public corpus (https://spamassassin.apache.org/old/publiccorpus/)",
+      "mode": "message",
+      "total_cases": 2000,
+      "class_counts": {
+        "legit": 1000,
+        "spam": 1000
+      },
+      "deduplicated_total": 4532,
+      "hybrid": {
+        "accuracy": 0.623,
+        "macro_f1": 0.679559977615917,
+        "per_class": {
+          "legit": {
+            "precision": 0.8478561549100968,
+            "recall": 0.613,
+            "f1": 0.7115496227510156,
+            "support": 1000
+          },
+          "spam": {
+            "precision": 0.6628272251308901,
+            "recall": 0.633,
+            "f1": 0.6475703324808184,
+            "support": 1000
+          }
+        },
+        "confusion": {
+          "labels": [
+            "legit",
+            "spam"
+          ],
+          "matrix": [
+            [
+              613,
+              322
+            ],
+            [
+              110,
+              633
+            ]
+          ]
+        },
+        "latency_ms": {
+          "avg": 6.86892,
+          "p50": 5.13,
+          "p95": 15.020499999999998
+        }
+      },
+      "raw_ml": {
+        "accuracy": 0.752,
+        "macro_f1": 0.7603591258133858,
+        "per_class": {
+          "legit": {
+            "precision": 0.8214716525934861,
+            "recall": 0.681,
+            "f1": 0.7446692181519956,
+            "support": 1000
+          },
+          "spam": {
+            "precision": 0.7341659232827832,
+            "recall": 0.823,
+            "f1": 0.776049033474776,
+            "support": 1000
+          }
+        },
+        "confusion": {
+          "labels": [
+            "legit",
+            "spam"
+          ],
+          "matrix": [
+            [
+              681,
+              298
+            ],
+            [
+              148,
+              823
+            ]
+          ]
+        },
+        "latency_ms": {
+          "avg": 0.9183100000000001,
+          "p50": 0.8,
+          "p95": 1.62
+        }
+      },
+      "hybrid_binary_accuracy": 0.7515,
+      "raw_ml_binary_accuracy": 0.7665,
+      "legit_false_positive_rate": 0.387,
+      "verdict_distribution": {
+        "ALLOW": 698,
+        "FLAG_REVIEW": 425,
+        "BLOCK": 877
+      }
+    },
+    {
+      "name": "PhiUSIIL phishing URLs (UCI 967)",
+      "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset (CC BY 4.0)",
+      "mode": "link_only",
+      "total_cases": 2000,
+      "class_counts": {
+        "legit": 1000,
+        "scam": 1000
+      },
+      "deduplicated_total": 235370,
+      "unknown_destination": 11,
+      "unknown_rate": 0.0055,
+      "scam_recall": 0.148,
+      "legit_false_positive_rate": 0.007,
+      "hybrid": {
+        "accuracy": 0.5736551030668677,
+        "macro_f1": 0.479758773336755,
+        "per_class": {
+          "legit": {
+            "precision": 0.5414394765539804,
+            "recall": 0.993,
+            "f1": 0.7007762879322512,
+            "support": 1000
+          },
+          "scam": {
+            "precision": 0.9548387096774194,
+            "recall": 0.14964610717896865,
+            "f1": 0.25874125874125875,
+            "support": 989
+          }
+        },
+        "confusion": {
+          "labels": [
+            "legit",
+            "scam"
+          ],
+          "matrix": [
+            [
+              993,
+              7
+            ],
+            [
+              841,
+              148
+            ]
+          ]
+        },
+        "latency_ms": {
+          "avg": 0.72978,
+          "p50": 0.71,
+          "p95": 0.87
+        }
+      },
+      "note": "Accuracy/F1 computed over links with a known destination; UNKNOWN excluded and counted above."
+    }
+  ]
+}

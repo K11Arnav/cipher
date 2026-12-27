@@ -1,0 +1,14 @@
+.link-results {
+  border-top: 1px solid var(--border-hairline);
+  margin-block: 16px;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.link-check { padding-block: 12px; }
+.link-check + .link-check { border-top: 1px solid var(--border-hairline); }
+.link-check strong { color: var(--review-fg); }
+.link-check[data-status="LIKELY_SCAM"] strong { color: var(--block-fg); }
+.link-check[data-status="NO_OBVIOUS_RISK"] strong { color: var(--ink-primary); }
+.link-check code { display: block; margin-block: 4px; font-size: .85rem; }
+.link-results .link-check p { margin-block: 4px; }
+.link-results small { font-size: .8rem; color: var(--ink-secondary); }

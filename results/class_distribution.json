@@ -1,0 +1,12 @@
+{
+  "real": {
+    "legit": 6349,
+    "spam": 1477,
+    "scam": 15
+  },
+  "synthetic": {
+    "legit": 343651,
+    "spam": 98523,
+    "scam": 49985
+  }
+}

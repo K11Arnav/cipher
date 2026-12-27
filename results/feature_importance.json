@@ -1,0 +1,38 @@
+[
+  {
+    "feature": "message_length",
+    "importance": 2297.0
+  },
+  {
+    "feature": "special_char_ratio",
+    "importance": 1851.0
+  },
+  {
+    "feature": "urgency_score",
+    "importance": 351.0
+  },
+  {
+    "feature": "has_currency_amount",
+    "importance": 280.0
+  },
+  {
+    "feature": "sender_id_pattern",
+    "importance": 272.0
+  },
+  {
+    "feature": "has_url",
+    "importance": 268.0
+  },
+  {
+    "feature": "has_otp_request",
+    "importance": 110.0
+  },
+  {
+    "feature": "url_is_shortened",
+    "importance": 61.0
+  },
+  {
+    "feature": "num_urls",
+    "importance": 0.0
+  }
+]

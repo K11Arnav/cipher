@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-27T17:55:08.389119+00:00",
+  "seed": 42,
+  "split": "80/20 stratified, metrics on held-out 20% only",
+  "email": {
+    "source": "Apache SpamAssassin public corpus",
+    "model": "TF-IDF (1-2 gram, 60k features) + Logistic Regression",
+    "accuracy": 0.9767184035476718,
+    "macro_f1": 0.9756960349201095,
+    "per_class": {
+      "legit": {
+        "precision": 0.9833948339483395,
+        "recall": 0.9779816513761468,
+        "f1": 0.9806807727690893,
+        "support": 545
+      },
+      "spam": {
+        "precision": 0.9666666666666667,
+        "recall": 0.9747899159663865,
+        "f1": 0.9707112970711297,
+        "support": 357
+      }
+    },
+    "legit_false_positive_rate": 0.022018348623853212,
+    "total_rows_deduplicated": 4509,
+    "test_cases": 902,
+    "train_cases": 3607,
+    "latency_ms_avg": 1.089737673343431
+  },
+  "url": {
+    "source": "PhiUSIIL phishing URLs (UCI 967) + Tranco top-60k legit domains (bare/www/path/query variants, debiasing PhiUSIIL's homepage-only legit side)",
+    "model": "LightGBM on URL-string features (cipher.url_model.url_features)",
+    "accuracy": 0.9855072463768116,
+    "macro_f1": 0.9853564686198731,
+    "per_class": {
+      "legit": {
+        "precision": 0.9774723487312947,
+        "recall": 0.9963937823834197,
+        "f1": 0.98684237535152,
+        "support": 24125
+      },
+      "scam": {
+        "precision": 0.9955695880226104,
+        "recall": 0.9724432948666932,
+        "f1": 0.9838705618882263,
+        "support": 20104
+      }
+    },
+    "legit_false_positive_rate": 0.0036062176165803108,
+    "total_rows_deduplicated": 221143,
+    "test_cases": 44229,
+    "train_cases": 176914,
+    "features": [
+      "url_length",
+      "host_length",
+      "path_length",
+      "query_length",
+      "num_labels",
+      "subdomain_length",
+      "num_subdomains",
+      "has_https",
+      "has_ip_host",
+      "is_shortener",
+      "suspicious_tld",
+      "tld_length",
+      "digit_ratio",
+      "letter_ratio",
+      "hyphen_ratio",
+      "num_hyphens_host",
+      "num_digits_host",
+      "num_special_chars",
+      "special_char_ratio",
+      "num_query_params",
+      "has_at_sign",
+      "has_port",
+      "path_depth",
+      "has_redirect_param",
+      "suspicious_word_count",
+      "host_entropy",
+      "url_entropy",
+      "punycode",
+      "double_slash_path",
+      "ends_with_slash"
+    ],
+    "latency_ms_avg": 0.753734636673471,
+    "scam_recall": 0.9724432948666932
+  }
+}

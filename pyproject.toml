@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cipher"
+version = "0.1.0"
+description = "Cipher: End-to-end SMS Scam, Smishing & Trust/Safety Platform"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi",
+    "fasttext-wheel",
+    "httpx",
+    "idna>=3.7,<4",
+    "joblib",
+    "lightgbm>=4.3,<5",
+    "pandas>=2.2,<3",
+    "pyarrow>=15",
+    "pyspark==3.5.*",
+    "scikit-learn>=1.4,<2",
+    "streamlit",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+filterwarnings = [
+    "ignore::Warning:starlette.*",
+    "ignore::Warning:fastapi.*",
+    "ignore::Warning:anyio.*",
+]

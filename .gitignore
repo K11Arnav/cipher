@@ -1,0 +1,50 @@
+# Python & Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.nox/
+.tox/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+
+*.egg-info/
+
+# Node / React Dashboard
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.env
+dashboard/.env.local
+
+# Data & Model Artifacts (Heavy raw/processed binaries & cache)
+data/external/
+data/raw/
+data/processed/*.csv
+data/features/
+data/cipher.db*
+data/scamshield.db*
+models/*.bin
+models/*.joblib
+!data/README.md
+!data/labeling_notes.md
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local chat adapter delivery receipts
+data/chat-receipts.db*

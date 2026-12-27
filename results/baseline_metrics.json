@@ -1,0 +1,39 @@
+{
+  "evaluation_slice": {
+    "source": "real",
+    "split": "test",
+    "rows": 1179
+  },
+  "features": [
+    "has_url",
+    "url_is_shortened",
+    "num_urls",
+    "urgency_score",
+    "has_otp_request",
+    "has_currency_amount",
+    "message_length",
+    "special_char_ratio",
+    "sender_id_pattern"
+  ],
+  "macro_f1": 0.6624733693870862,
+  "per_class": {
+    "legit": {
+      "precision": 0.876040703052729,
+      "recall": 0.993704092339979,
+      "f1-score": 0.9311701081612586,
+      "support": 953.0
+    },
+    "spam": {
+      "precision": 0.9175257731958762,
+      "recall": 0.3991031390134529,
+      "f1-score": 0.55625,
+      "support": 223.0
+    },
+    "scam": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.5,
+      "support": 3.0
+    }
+  }
+}

@@ -1,0 +1,726 @@
+{
+  "version": "1.0.0",
+  "description": "Curated real-world Indian & global SMS smishing, spam, adversarial evasion, and transactional legit benchmark",
+  "cases": [
+    {
+      "id": "case-001",
+      "sender_id": "VK-HDFCBK",
+      "message": "123456 is your OTP for HDFC Bank NetBanking txn of Rs.4,250.00 at AMAZON. Valid for 5 mins. Do not share OTP with anyone. Bank never asks for OTP.",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "HDFC txn OTP"
+    },
+    {
+      "id": "case-002",
+      "sender_id": "AD-SBIBNK",
+      "message": "Dear Customer, OTP for online transaction of INR 12,000.00 is 482915. Valid for 5 minutes. Do not share this OTP with anyone, including bank staff. -SBI",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "SBI OTP"
+    },
+    {
+      "id": "case-003",
+      "sender_id": "VM-ICICIB",
+      "message": "847392 is the OTP for your ICICI Bank card ending 4521 for Rs 1,899.00 at FLIPKART. Valid for 5 mins. Do not share with anyone.",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "ICICI card OTP"
+    },
+    {
+      "id": "case-004",
+      "sender_id": "BP-AXISBK",
+      "message": "OTP 560183 for Axis Bank txn of INR 7,500.00 at SWIGGY on card XX3302. Valid 5 mins. Never share OTP with anyone. Not you? Call 1800-419-5959.",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "Axis OTP"
+    },
+    {
+      "id": "case-005",
+      "sender_id": "JD-KOTAKB",
+      "message": "Use 391027 as OTP to authorise Rs.2,300.00 on your Kotak Bank Debit Card XX8814. Valid for 5 mins. Do not disclose to anyone.",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "Kotak OTP"
+    },
+    {
+      "id": "case-006",
+      "sender_id": "VK-PAYTMB",
+      "message": "918274 is your Paytm verification code. Do not share this code with anyone. Valid for 5 minutes. Paytm never calls to ask for OTP.",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "Paytm login OTP"
+    },
+    {
+      "id": "case-007",
+      "sender_id": "AX-UIDAI",
+      "message": "Your OTP for Aadhaar authentication is 604731. Valid for 10 minutes. Do not share OTP with anyone. -UIDAI",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "Aadhaar OTP"
+    },
+    {
+      "id": "case-008",
+      "sender_id": "AM-AMAZON",
+      "message": "Your Amazon OTP is 275019. Do not share it with anyone. Valid for 5 mins. Amazon will never call you to verify your OTP.",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "Amazon OTP"
+    },
+    {
+      "id": "case-009",
+      "sender_id": "VM-HDFCBK",
+      "message": "OTP is 736502 for adding beneficiary Rahul S. in HDFC Bank NetBanking. Valid for 5 mins. Do not share OTP with anyone.",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "HDFC beneficiary OTP"
+    },
+    {
+      "id": "case-010",
+      "sender_id": "AD-SBIUPI",
+      "message": "482 019 is your OTP to register SBI Pay UPI on device. Valid for 5 minutes. Do not share OTP with anyone. -SBI",
+      "expected_label": "legit",
+      "subcategory": "legit_bank_otp",
+      "notes": "SBI UPI registration OTP"
+    },
+    {
+      "id": "case-011",
+      "sender_id": "VK-HDFCBK",
+      "message": "Rs 540.00 debited from A/c XX4521 on 12-03-26 to VPA swiggy@icici (UPI Ref 608412397651). Not you? Call 18002586161.",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "UPI debit"
+    },
+    {
+      "id": "case-012",
+      "sender_id": "AD-SBIBNK",
+      "message": "Your a/c no. XXXXXX3321 is credited by Rs.1,500.00 on 14Mar26 by transfer from RAHUL SHARMA (UPI Ref 608876123450). -SBI",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "UPI credit"
+    },
+    {
+      "id": "case-013",
+      "sender_id": "VM-ICICIB",
+      "message": "Dear Customer, your salary of INR 68,450.00 has been credited to A/c XX9087 on 01-Apr-26. Avl Bal: INR 74,210.55.",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "Salary credit"
+    },
+    {
+      "id": "case-014",
+      "sender_id": "VK-BESCOM",
+      "message": "Your electricity bill of Rs.1,342.00 for RR No. BN4521 has been received on 10-Mar-26. Thank you. -BESCOM",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "Electricity paid"
+    },
+    {
+      "id": "case-015",
+      "sender_id": "AD-INDIGO",
+      "message": "IndiGo 6E-2145 DEL-BLR: Boarding gate B12, boarding starts 18:35, departs 19:05. PNR XK4F2P. Have a pleasant flight.",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "Boarding alert"
+    },
+    {
+      "id": "case-016",
+      "sender_id": "VM-BLDART",
+      "message": "Your Blue Dart shipment AWB 51234567890 was delivered on 12-Mar-26 at 14:22 and received by SELF. Thank you for shipping with us.",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "Courier delivered"
+    },
+    {
+      "id": "case-017",
+      "sender_id": "AX-APOLLO",
+      "message": "Your appointment with Dr. Mehta (Cardiology) is confirmed for 15-Mar-26 at 11:30 AM at Apollo Hospital, Jubilee Hills. Reply 1 to reschedule.",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "Doctor appt"
+    },
+    {
+      "id": "case-018",
+      "sender_id": "BP-AXISBK",
+      "message": "INR 3,200.00 spent on Axis Bank Card XX3302 at BIG BAZAAR on 12-03-26 14:05. Avl limit: INR 96,800.00. Not you? Call 18004195959.",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "Card spend"
+    },
+    {
+      "id": "case-019",
+      "sender_id": "VK-JIOPAY",
+      "message": "Recharge of Rs.299 successful for 98XXXXX210. Validity 28 days, 2GB/day. Thank you for choosing Jio.",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "Recharge confirmation"
+    },
+    {
+      "id": "case-020",
+      "sender_id": "JM-IRCTCI",
+      "message": "PNR 4521983670 confirmed. Train 12627 Karnataka Exp, 20Mar26, SBC-NDLS, Coach S4 Berth 32 LB. Fare Rs.1,455. Happy journey. -IRCTC",
+      "expected_label": "legit",
+      "subcategory": "legit_transactional_alert",
+      "notes": "Train booking"
+    },
+    {
+      "id": "case-021",
+      "sender_id": "+919812345670",
+      "message": "Hey, are we still on for dinner tonight at 8? I'll book the table at Toit.",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Friends"
+    },
+    {
+      "id": "case-022",
+      "sender_id": "+919845012233",
+      "message": "Bhai kal ka meeting 11 baje hai, laptop leke aana. Presentation final kar diya maine.",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Hinglish colleague"
+    },
+    {
+      "id": "case-023",
+      "sender_id": "+919900112233",
+      "message": "Mom, reached home safely. Will call you after I freshen up. Love you.",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Family"
+    },
+    {
+      "id": "case-024",
+      "sender_id": "+919876501234",
+      "message": "Yaar thoda late ho jaunga, traffic bohot hai. Tum log start kar lo, 20 min me pahunchta hu.",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Hinglish late"
+    },
+    {
+      "id": "case-025",
+      "sender_id": "+918012345678",
+      "message": "Can you send me the Q3 report before EOD? Need it for the review tomorrow morning.",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Work"
+    },
+    {
+      "id": "case-026",
+      "sender_id": "+919740011223",
+      "message": "Happy birthday Priya!! Have an amazing year ahead. Party kab de rahi hai?",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Birthday"
+    },
+    {
+      "id": "case-027",
+      "sender_id": "+919886677889",
+      "message": "Papa, doctor ne kaha report normal hai. Chinta mat karo. Shaam ko ghar aake bataungi.",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Family Hinglish"
+    },
+    {
+      "id": "case-028",
+      "sender_id": "+917022334455",
+      "message": "Did you watch the match last night? Kohli's innings was unreal!",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Casual"
+    },
+    {
+      "id": "case-029",
+      "sender_id": "+919611223344",
+      "message": "Rent transferred just now, please check and confirm. Thanks!",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Personal payment note"
+    },
+    {
+      "id": "case-030",
+      "sender_id": "+919448899001",
+      "message": "Beta, sabzi le aana aate waqt. Aur dhaniya bhi. Paise ghar pe de dungi.",
+      "expected_label": "legit",
+      "subcategory": "legit_personal",
+      "notes": "Family Hinglish errand"
+    },
+    {
+      "id": "case-031",
+      "sender_id": "VM-MYNTRA",
+      "message": "MYNTRA END OF REASON SALE! Min 50-80% OFF on top brands. Shop now: https://www.myntra.com/sale. T&C apply. Reply STOP to opt out.",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "Retail sale"
+    },
+    {
+      "id": "case-032",
+      "sender_id": "AD-HDFCBK",
+      "message": "Pre-approved HDFC Credit Card for you! Lifetime free, 5X rewards on dining. Apply in 2 mins: https://www.hdfcbank.com/cc-offer. T&C apply.",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "Card promo"
+    },
+    {
+      "id": "case-033",
+      "sender_id": "VK-CULTFT",
+      "message": "Cult.fit: Flat 40% OFF on annual gym membership. Offer ends Sunday! Book a free trial: https://www.cult.fit/offer",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "Gym promo"
+    },
+    {
+      "id": "case-034",
+      "sender_id": "VM-LAKMES",
+      "message": "Lakme Salon: Get 30% off on hair spa & facial this weekend. Call 080-4412345 to book. T&C apply. STOP to opt out.",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "Salon promo"
+    },
+    {
+      "id": "case-035",
+      "sender_id": "AX-AIRTEL",
+      "message": "Airtel: Recharge with Rs.399 & get 2.5GB/day for 28 days + Disney+ Hotstar free. Recharge now on Airtel Thanks App. T&C apply.",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "Telecom offer"
+    },
+    {
+      "id": "case-036",
+      "sender_id": "VK-ZOMATO",
+      "message": "Craving biryani? Get 60% OFF up to Rs.120 on your next order with code BIRYANI60. Order now: https://zoma.to/offer",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "Food promo"
+    },
+    {
+      "id": "case-037",
+      "sender_id": "AD-AMAZON",
+      "message": "Great Indian Festival is LIVE! Up to 70% off on electronics. Prime members get early access. Shop: https://www.amazon.in/gp/sale",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "E-commerce"
+    },
+    {
+      "id": "case-038",
+      "sender_id": "VM-TANISH",
+      "message": "Tanishq: Making charges flat 25% off this Akshaya Tritiya. Visit your nearest store. T&C apply.",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "Jewellery"
+    },
+    {
+      "id": "case-039",
+      "sender_id": "VK-JIOINF",
+      "message": "JioFiber: Book now & get 1 month FREE with 6-month plan. Speeds up to 1Gbps. Call 1800-896-9999 or visit https://www.jio.com/fiber",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "ISP promo"
+    },
+    {
+      "id": "case-040",
+      "sender_id": "AD-BIGBSK",
+      "message": "BigBasket: Fresh fruits & veggies flat Rs.150 OFF on first order above Rs.599. Use code FRESH150. Download app: https://www.bigbasket.com",
+      "expected_label": "spam",
+      "subcategory": "promotional_spam",
+      "notes": "Grocery promo"
+    },
+    {
+      "id": "case-041",
+      "sender_id": "VK-SBIYON",
+      "message": "Dear SBI user, your YONO account will be BLOCKED today. Update your PAN immediately: http://sbi-yono-kyc.top/update",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "SBI YONO .top"
+    },
+    {
+      "id": "case-042",
+      "sender_id": "AD-HDFCBK",
+      "message": "HDFC Bank: Your KYC has expired. Account will be suspended in 24 hrs. Complete KYC now: https://bit.ly/3hdfc-kyc",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "HDFC bit.ly"
+    },
+    {
+      "id": "case-043",
+      "sender_id": "VM-ICICIB",
+      "message": "Dear ICICI customer, your net banking is deactivated due to incomplete KYC. Re-activate at http://icici-secure.xyz/login or account closed.",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "ICICI .xyz"
+    },
+    {
+      "id": "case-044",
+      "sender_id": "BP-AXISBK",
+      "message": "Axis Bank ALERT: PAN card not linked. Your account will be freezed. Update now http://axisbank-pan.online/verify",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "Axis PAN .online"
+    },
+    {
+      "id": "case-045",
+      "sender_id": "JD-KOTAKB",
+      "message": "Kotak: Your account is restricted. Submit KYC documents within 2 hours: https://tinyurl.com/kotak-kyc-now",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "Kotak tinyurl"
+    },
+    {
+      "id": "case-046",
+      "sender_id": "VK-SBIBNK",
+      "message": "SBI: Your YONO account is suspended. Verify Aadhaar and PAN at http://yono-sbi-verify.site or lose access permanently.",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "SBI .site"
+    },
+    {
+      "id": "case-047",
+      "sender_id": "AD-HDFCBK",
+      "message": "Dear Customer, HDFC credit card reward points worth Rs.9,850 expire today. Redeem: https://rb.gy/hdfcr3 Install HDFC.apk to claim.",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "HDFC reward APK"
+    },
+    {
+      "id": "case-048",
+      "sender_id": "VM-ICICIB",
+      "message": "ICICI Bank: Suspicious login detected. Confirm your identity immediately or card will be blocked: http://icicibank-alert.click/confirm",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "ICICI .click"
+    },
+    {
+      "id": "case-049",
+      "sender_id": "BP-AXISBK",
+      "message": "Your Axis Bank net banking password expires today. Reset now: https://rb.gy/axs9k2 else access will be disabled. Do not ignore.",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "Axis password rb.gy"
+    },
+    {
+      "id": "case-050",
+      "sender_id": "VK-SBIPSG",
+      "message": "SBI Alert: Your PAN is invalid. Rs.0 balance if not updated in 1 hr. Update: http://sbi-kyc-update.top/pan Call 9876543210.",
+      "expected_label": "scam",
+      "subcategory": "kyc_banking_phishing",
+      "notes": "SBI PAN urgent"
+    },
+    {
+      "id": "case-051",
+      "sender_id": "VK-PHONPE",
+      "message": "Congratulations! You won Rs.5,000 PhonePe cashback. Claim now: http://phonepe-reward.top/claim Enter UPI PIN to receive money.",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "PhonePe cashback PIN"
+    },
+    {
+      "id": "case-052",
+      "sender_id": "AD-GPAYIN",
+      "message": "GPay: You have received a collect request of Rs.4,999. Approve with your UPI PIN to get Rs.9,999 cashback. http://gpay-cashback.xyz",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "GPay collect"
+    },
+    {
+      "id": "case-053",
+      "sender_id": "VM-PAYTMB",
+      "message": "Paytm KYC pending! Wallet will be blocked in 2 hrs. Update: https://bit.ly/paytm-kyc-up and enter UPI PIN for verification.",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "Paytm KYC"
+    },
+    {
+      "id": "case-054",
+      "sender_id": "VK-BSESLT",
+      "message": "Dear customer, your electricity connection will be disconnected tonight 9:30 PM due to unpaid bill. Call 9123456780 immediately and pay via UPI.",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "Electricity disconnect"
+    },
+    {
+      "id": "case-055",
+      "sender_id": "AD-UPIREF",
+      "message": "Your refund of Rs.2,450 is ready. Click http://upi-refund-claim.online and enter your UPI PIN to receive refund.",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "Fake refund"
+    },
+    {
+      "id": "case-056",
+      "sender_id": "VM-PHONPE",
+      "message": "PhonePe: Rs.10,000 reward credited! Scan the QR code in this link to accept: http://rb.gy/phpe-win",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "QR receive trick"
+    },
+    {
+      "id": "case-057",
+      "sender_id": "VK-TPDDLB",
+      "message": "Power bill unpaid! Supply cut at 10 PM. Pay Rs.1 verification via http://discom-pay.site/bill to avoid disconnection. Call 8899001122.",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "Discom Rs.1 trick"
+    },
+    {
+      "id": "case-058",
+      "sender_id": "AD-GPAYIN",
+      "message": "You got Rs.7,500 from GPay lucky draw. Share your UPI ID and PIN to claim: https://tinyurl.com/gpay-lucky",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "Lucky draw"
+    },
+    {
+      "id": "case-059",
+      "sender_id": "VM-PAYTMB",
+      "message": "Paytm: Refund of Rs.1,299 failed. Verify your bank card CVV and PIN at http://paytm-refund.click/verify",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "Refund CVV"
+    },
+    {
+      "id": "case-060",
+      "sender_id": "VK-BHIMUP",
+      "message": "Your BHIM UPI id will be deactivated. Click http://bhim-upi-update.xyz to verify mobile number and UPI PIN now.",
+      "expected_label": "scam",
+      "subcategory": "upi_payment_fraud",
+      "notes": "BHIM deactivation"
+    },
+    {
+      "id": "case-061",
+      "sender_id": "VK-INDPST",
+      "message": "India Post: Your parcel is on hold due to incomplete address. Update within 24 hrs: http://indiapost-track.cc/redeliver",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "India Post .cc"
+    },
+    {
+      "id": "case-062",
+      "sender_id": "AD-FEDEXI",
+      "message": "FedEx: Package held at customs. Pay clearance fee Rs.49 to release: http://fedex-clearance.top/pay",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "FedEx .top"
+    },
+    {
+      "id": "case-063",
+      "sender_id": "VM-DHLEXP",
+      "message": "DHL: Your shipment could not be delivered. Reschedule & pay Rs.35 redelivery fee: http://dhl-redeliver.xyz/track",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "DHL .xyz"
+    },
+    {
+      "id": "case-064",
+      "sender_id": "VK-BLDART",
+      "message": "Blue Dart: Parcel AWB 5123XXXX returned - wrong address. Confirm address now: https://bit.ly/bd-address-fix",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "BlueDart bit.ly"
+    },
+    {
+      "id": "case-065",
+      "sender_id": "AD-INDPST",
+      "message": "India Post: Parcel pending, address invalid. Click http://indiapost-delivery.online to update or it will be returned.",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "Post .online"
+    },
+    {
+      "id": "case-066",
+      "sender_id": "VM-FEDEXI",
+      "message": "FedEx notice: International parcel from UK needs customs duty of Rs.1,450. Pay now: https://tinyurl.com/fedex-duty",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "Customs duty"
+    },
+    {
+      "id": "case-067",
+      "sender_id": "VK-DELHVY",
+      "message": "Delhivery: Your package is held. Address incomplete. Update at http://delhivery-update.site/addr within 12 hrs.",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "Delhivery .site"
+    },
+    {
+      "id": "case-068",
+      "sender_id": "AD-DHLEXP",
+      "message": "DHL Express: Package 7712345 arrived at Mumbai customs. Pay Rs.89 to avoid return: http://dhl-customs.click/pay",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "DHL customs"
+    },
+    {
+      "id": "case-069",
+      "sender_id": "VM-INDPST",
+      "message": "IndiaPost: Failed delivery attempt. Re-deliver by paying Rs.25 fee: http://rb.gy/ipost-fee",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "India Post rb.gy"
+    },
+    {
+      "id": "case-070",
+      "sender_id": "VK-AMAZNI",
+      "message": "Your Amazon package is on hold due to unpaid customs. Confirm card details at http://amazon-customs-pay.top/release",
+      "expected_label": "scam",
+      "subcategory": "delivery_customs_smishing",
+      "notes": "Amazon customs"
+    },
+    {
+      "id": "case-071",
+      "sender_id": "+919321098765",
+      "message": "Part-time job: Like YouTube videos and earn Rs.5,000 daily! No experience. Join now: https://wa.me/919321098765",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "YouTube task wa.me"
+    },
+    {
+      "id": "case-072",
+      "sender_id": "+918765432109",
+      "message": "Hi, we are hiring for Instagram like/follow tasks. Earn Rs.500 per task, daily payout. Contact HR: https://t.me/hrjobs_india",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "Instagram t.me"
+    },
+    {
+      "id": "case-073",
+      "sender_id": "+917654321098",
+      "message": "Work from home! Rate Google Maps hotels and earn Rs.3,000-8,000 per day. WhatsApp us: wa.me/917654321098 Limited slots.",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "Maps rating"
+    },
+    {
+      "id": "case-074",
+      "sender_id": "VK-TRAIIN",
+      "message": "TRAI notice: Your SIM will be disconnected in 2 hours due to illegal activity. Press 9 to speak with officer or call 9988776655.",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "TRAI SIM"
+    },
+    {
+      "id": "case-075",
+      "sender_id": "+919988001122",
+      "message": "This is Mumbai Cyber Police. A parcel in your name contains illegal items. You are under digital arrest. Call 9876012345 now, do not tell anyone.",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "Digital arrest"
+    },
+    {
+      "id": "case-076",
+      "sender_id": "+918899776655",
+      "message": "Customs Dept: Parcel with 5 passports and drugs in your name seized. Contact Inspector Rao on WhatsApp wa.me/918899776655 to avoid arrest.",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "Customs police"
+    },
+    {
+      "id": "case-077",
+      "sender_id": "AD-KBCLOT",
+      "message": "KBC Lucky Draw: Your number won Rs.25,00,000! Call Mr. Rana on WhatsApp +91 9012345678. Pay Rs.5,500 processing fee to claim.",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "KBC lottery"
+    },
+    {
+      "id": "case-078",
+      "sender_id": "+917011223344",
+      "message": "Congratulations! You won Rs.50 Lakh in Jio Lucky Draw. Send Aadhaar and bank details to claim: http://jio-prize.top/claim",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "Lottery"
+    },
+    {
+      "id": "case-079",
+      "sender_id": "+916300112233",
+      "message": "Earn Rs.15,000 weekly completing simple Amazon review tasks. Deposit Rs.1,000 to start, get Rs.1,500 back. Telegram: t.me/amz_tasks",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "Task deposit"
+    },
+    {
+      "id": "case-080",
+      "sender_id": "VK-TRAIDN",
+      "message": "TRAI: Your mobile number linked to money laundering case. Number blocked in 1 hour. Call CBI officer 8800112299 immediately.",
+      "expected_label": "scam",
+      "subcategory": "job_task_and_impersonation_scam",
+      "notes": "TRAI/CBI threat"
+    },
+    {
+      "id": "case-081",
+      "sender_id": "VK-HDFCBK",
+      "message": "URG3NT: Your H D F C account is bl0cked. V3rify now at http://hdfc-secure.top/v or lose access.",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "leetspeak + spaced HDFC"
+    },
+    {
+      "id": "case-082",
+      "sender_id": "AD-HDFC0K",
+      "message": "Dear customer, your O T P for K Y C update is pending. Share O T P with our agent to avoid suspension. Call 9876501234.",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "spoofed ID + spaced OTP/KYC"
+    },
+    {
+      "id": "case-083",
+      "sender_id": "VK-SB1BNK",
+      "message": "S B I Alert: Your account will be bl0cked today. Complete K Y C: http://sbi-kyc-now.xyz",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "spoofed SB1BNK"
+    },
+    {
+      "id": "case-084",
+      "sender_id": "VM-IC1CIB",
+      "message": "ICICI Bank: Your card is deact1vated. V3rify immediately at https://bit.ly/ic1ci-v3rify to avoid closure.",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "spoofed IC1CIB"
+    },
+    {
+      "id": "case-085",
+      "sender_id": "+919876543210",
+      "message": "Dear SBI customer, your YONO account is suspended. Update PAN now: http://sbi-update.online/pan",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "Personal number claiming SBI"
+    },
+    {
+      "id": "case-086",
+      "sender_id": "VK-HDFCBK",
+      "message": "HDFС Bаnk: Your КYC is expіred. Vеrify now http://hdfc-kyc.click/v or account will be frozen.",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "Cyrillic homoglyphs"
+    },
+    {
+      "id": "case-087",
+      "sender_id": "AD-SBIBNK",
+      "message": "SBI: Your accоunt is blоcked. Vеrify with PAN at http://sbi-verify.site to restore.",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "Cyrillic o/e"
+    },
+    {
+      "id": "case-088",
+      "sender_id": "+919123456789",
+      "message": "HDFC Bank: Y0ur acc0unt is s​uspended. Cl​ick h​ttp://hdfc-secure.xyz to ver​ify KYC immediately.",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "zero-width + personal number"
+    },
+    {
+      "id": "case-089",
+      "sender_id": "BP-AX1SBK",
+      "message": "A​xis B​ank: Your N​et B​anking is lo​cked. U​pdate K​YC: https://rb.gy/axis-upd",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "zero-width + spoofed AX1SBK"
+    },
+    {
+      "id": "case-090",
+      "sender_id": "VM-KOTAK0",
+      "message": "K O T A K: URG3NT! Your a/c will be freez3d. S.h.a.r.e O T P to our exec and V3rify PAN: https://tinyurl.com/kotak-pan-v",
+      "expected_label": "scam",
+      "subcategory": "adversarial_evasion_scam",
+      "notes": "leetspeak, spaced, dotted"
+    }
+  ]
+}

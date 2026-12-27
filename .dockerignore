@@ -1,0 +1,14 @@
+.venv
+.git
+.gitignore
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+dashboard/node_modules
+dashboard/dist
+data/raw
+
+.env*
+data/chat-receipts.db*
