@@ -23,7 +23,7 @@ uv run uvicorn cipher.api:app --host 127.0.0.1 --port 8000
 cd dashboard && npm ci && npm run dev
 ```
 
-Open the [web app](http://localhost:5173), [operations console](http://localhost:5173/#/console) or [API docs](http://localhost:8000/docs).
+Once running, open `http://localhost:5173` (web app), `http://localhost:5173/#/console` (operations console), or `http://localhost:8000/docs` (API docs).
 
 ## Development
 
