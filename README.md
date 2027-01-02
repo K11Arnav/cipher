@@ -27,8 +27,8 @@ Open the [web app](http://localhost:5173), [operations console](http://localhost
 
 ## Development
 
-- Run `uv run pytest` for backend tests (Java 17 required for Spark) and `cd dashboard && npm test && npm run lint && npm run build` for the frontend.
+- Run `uv run pytest` for backend tests (Java 17 required for offline Spark feature-pipeline tests) and `cd dashboard && npm test && npm run lint && npm run build` for the frontend.
 - See [configuration](.env.example) and [chat integrations](CHAT.md) for deployment settings.
-- Review the [SMS benchmark](results/benchmark_metrics.json) and [email and URL evaluations](results/trained_models_metrics.json). The SMS benchmark uses 90 curated examples. The email and URL results use held-out data.
+- Review the [SMS benchmark](docs/sms-benchmark.md) and [email and URL evaluations](docs/email-url-evaluations.md). The SMS benchmark uses 90 curated examples alongside external UCI checks; the email and URL results use held-out splits.
 
 [MIT license](LICENSE)
